@@ -46,6 +46,12 @@ app.use((erro, req, res, next)=>{
             mensagem: "O corpo da requisição contém um JSON inválido."
         });
     }
+    if(erro.code === "ER_DUP_ENTRY"){
+        return res.status(409).json({
+            sucesso: false,
+            mensagem: "Já existe um aluno com esse RA."
+        })
+    }
     console.error("Erro interno do servidor:", erro);
     return res.status(500).json({
         sucesso: false,
