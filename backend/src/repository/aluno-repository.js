@@ -28,7 +28,7 @@ const AlunoRepository={
         return mapearAluno(registro[0])
     },
 
-    async buscarPorRa(ra, idIgnorado){
+    async buscarPorRa(ra, idIgnorado = null){
         let sql;
         let valores;
         if(idIgnorado === null){

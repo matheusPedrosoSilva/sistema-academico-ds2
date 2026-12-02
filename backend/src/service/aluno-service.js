@@ -35,7 +35,7 @@ const AlunoService = {
         if(!validacao.sucesso){
             return validacao;
         }
-        const alunoExistente = await AlunoRepository.buscarPorId(validacao.dados.ra);
+        const alunoExistente = await AlunoRepository.buscarPorRa(validacao.dados.ra);
         if(alunoExistente){
             return{
                 sucesso: false,
